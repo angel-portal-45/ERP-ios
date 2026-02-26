@@ -170,10 +170,10 @@ const HomeScreen = ({ navigation, route }) => {
       setCheckedIn(false);
       setCheckInTime(null);
       setCheckOutTime(null);
-      setElapsedTime(0);
+      // setElapsedTime(0);
       setActiveLecture(null);
-      setHasCheckout(false);
-      setFinalElapsedTime(null);
+      setHasCheckout(true);
+      // setFinalElapsedTime(null);
       setHasRefreshedOnEndTime(false);
 
       // Clear any running timers
@@ -352,13 +352,14 @@ const HomeScreen = ({ navigation, route }) => {
     setRefreshing(false);
   };
 
-  useFocusEffect(()=>{
-    useCallback(()=>{
-      if(profile){
-        fetchTeacherClasses();
-      }
-    })
-  },[profile]);
+ useFocusEffect(
+  React.useCallback(() => {
+    if (profile) {
+      fetchTeacherClasses();
+    }
+  }, [profile])
+);
+
 
   const showDialog = (type = 'checkin') => {
     setDialogType(type);
@@ -430,7 +431,7 @@ const HomeScreen = ({ navigation, route }) => {
         setCheckedIn(true);
         setCheckOutTime(null);
         setElapsedTime(0);
-        showDialog('checkin');
+        setTimeout(() => showDialog('checkin'), 200);
 
         // Save current active lecture to persist it even after lecture time ends
         if (activeLecture) {
